@@ -26,6 +26,7 @@ const chineseExamples = [
     '记住球一开始的位置。现在它在哪个碗下面？',
     ['回忆小球最初的位置', '结合之前的画面，追踪每次换位', '选中藏球的碗，成功过关']]
 ];
+const introVideo = document.querySelector('.intro-film iframe');
 const tabs = document.querySelectorAll('.options button');
 const video = document.getElementById('demo-video');
 const simulation = document.querySelector('.stage .window');
@@ -42,9 +43,10 @@ function setVideo(videoId) {
 let selected = 0;
 function showExample(index) {
   selected = index;
-  setVideo(tabs[index].dataset.video);
+  const isZh = document.documentElement.lang === 'zh-CN';
+  setVideo((isZh && tabs[index].dataset.videoZh) || tabs[index].dataset.video);
   tabs.forEach((tab, position) => tab.setAttribute('aria-pressed', position === index));
-  const example = (document.documentElement.lang === 'zh-CN' ? chineseExamples : examples)[index];
+  const example = (isZh ? chineseExamples : examples)[index];
   video.title = example[1];
   ['label', 'headline', 'description', 'prompt'].forEach((id, position) => {
     document.getElementById(id).textContent = example[position];
@@ -87,6 +89,13 @@ function setLanguage(chinese) {
   accessibleLabels.forEach(({element, english}) => {
     element.setAttribute('aria-label', chinese ? element.dataset.labelZh : english);
   });
+  if (introVideo) {
+    const introId = (chinese && introVideo.dataset.videoZh) || introVideo.dataset.video;
+    const introSrc = introId ? `https://www.youtube-nocookie.com/embed/${introId}` : '';
+    if (introSrc && introSrc !== (introVideo.getAttribute('src') || '')) {
+      introVideo.src = introSrc;
+    }
+  }
   diagram.src = chinese ? 'static/images/workflow.zh.svg' : 'static/images/workflow.svg';
   diagram.alt = chinese ? '流式语音转写后，智能体规划下一步，由执行器操作 Mac。屏幕变化反馈给智能体，会话记忆保存并检索历史操作和截图。' : englishAlt;
   showExample(selected);
