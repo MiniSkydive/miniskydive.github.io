@@ -66,17 +66,11 @@ li:nth-child(3) {animation-delay:1.4s}
 .timeline article:not(:last-child)::before {content:'';position:absolute;left:0;top:13px;height:100%;border-left:1px solid #5677aa}
 .timeline article::after {content:'';position:absolute;left:-4px;top:8px;width:9px;height:9px;background:#99dcff;border-radius:50%;box-shadow:0 0 0 5px #3e8cff33}
 .timeline h3 {font-size:21px;line-height:1.35;margin:7px 0;letter-spacing:-.025em}
-.timeline p,details p {font-size:16px;margin:0}
+.timeline p {font-size:16px;margin:0}
 #sketch figure {margin:0;border-radius:24px;background:radial-gradient(#cddaf3 1px,transparent 1px) 0 0/18px 18px,#f3f7ff;text-align:center;overflow:hidden}
 #sketch svg {width:100%;height:auto;display:block;stroke:#295de0;stroke-width:3.5}
 figcaption {font-size:13px;color:#526480;padding:0 0 20px}
-#controls,#faq,details {border-top:1px solid var(--line)}
-#faq {align-items:start}
-summary {cursor:pointer;list-style:none;padding:18px 0;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:18px}
-summary::-webkit-details-marker {display:none}
-summary::after {content:'+';color:var(--blue)}
-details[open] summary::after {content:'−'}
-details p {padding-bottom:20px;overflow-wrap:anywhere}
+#controls {border-top:1px solid var(--line)}
 .keys div {gap:18px;border-bottom:1px solid var(--line);padding:16px 0}
 kbd {white-space:nowrap;padding:4px 10px;border-radius:7px;border:1px solid var(--line);box-shadow:0 2px #ebeff4}
 #setup {background:#10182b;color:white}
@@ -106,15 +100,35 @@ footer {padding:35px 0;font-size:13px;color:#53627b;gap:16px;flex-wrap:wrap}
 .stage::before {background:radial-gradient(circle at var(--light-x,25%) var(--light-y,20%),#fff,transparent 46%)}
 #workflow::before {background:radial-gradient(ellipse at 30% 90%,#3278ff38,transparent 55%)}
 @media(prefers-reduced-motion:no-preference){
-  .hero.in-view canvas {animation:tide 9s ease-in-out infinite alternate;transform-origin:50% 95%}
-  .hero.in-view::before,#workflow.in-view::before {animation:drift 12s ease-in-out infinite alternate}
+  .hero.in-view canvas {animation:tide 6s ease-in-out infinite alternate;transform-origin:50% 95%}
+  .hero.in-view::before,#workflow.in-view::before {animation:drift 8s ease-in-out infinite alternate}
   .window {transition:transform .5s ease-out;transform:perspective(1100px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
   .timeline article.in-view {animation:rise .75s ease-out both}
   #sketch.in-view path {stroke-dasharray:var(--length);animation:ink 1.65s ease-in-out backwards}
   #sketch.in-view svg>path:nth-of-type(1) {animation-delay:.45s}
   #sketch.in-view svg>path:nth-of-type(2) {animation-delay:1.3s}
   .hero .pill:hover {box-shadow:0 10px 30px #245af34d}
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%) {
+    body::before {
+      content:'';position:fixed;inset:0 0 auto;height:3px;z-index:10;pointer-events:none;
+      background:linear-gradient(90deg,#38c7fc,#245af3,#8854ff);box-shadow:0 1px 10px #467fff77;
+      transform-origin:left;animation:progress linear both;animation-timeline:scroll(root);
+    }
+    .intro {
+      animation:recede linear both;animation-timeline:view();animation-range:exit 0% exit 75%;
+    }
+    .stage {
+      animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 80%;
+    }
+    .feature article,#workflow .split>div:first-child,#sketch figure,.keys div,#setup pre {
+      animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 20%;
+    }
+  }
 }
+@keyframes progress {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+@keyframes recede {to {transform:translateY(6vh) scale(.96);opacity:.65}}
+@keyframes unfold {from {transform:perspective(1100px) translateY(28px) rotateX(12deg) scale(.92);opacity:.6}}
+@keyframes lift {from {transform:translateY(24px);opacity:.45}}
 @keyframes tide {
   from {transform:scale(1.06,.94) translateX(-2%)}
   50% {transform:scale(1.12,1.03) translateX(1%)}

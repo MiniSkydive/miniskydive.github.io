@@ -1,4 +1,4 @@
-# MiniSkydive: An Open-Source Exploration of OpenAI's Skydive
+# MiniSkydive An Open-Source Exploration of OpenAI's Skydive
 
 Open `index.html` for the project overview. The old `home_page.html` link remains available. No build is required.
 
