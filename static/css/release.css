@@ -35,12 +35,13 @@ p {font-size:18px;line-height:1.6;color:#56657e}
 .hero p {font-size:clamp(16px,1.45vw,21px);margin:23px auto 30px}
 .hero .pill {padding:14px 25px;box-shadow:0 8px 25px #12357525}
 .metrics {position:relative;margin-top:-42px;text-align:center}
-.metrics dl {display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:28px 0;border:1px solid var(--line);border-radius:24px;background:#ffffffed;box-shadow:0 14px 42px #254db210}
-.metrics dl div {display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:0 14px}
-.metrics dl div+div {border-left:1px solid var(--line)}
-.metrics dd {margin:0;color:var(--blue);font-size:clamp(34px,4vw,56px);font-weight:600;letter-spacing:-.055em;line-height:1.1}
-.metrics dd span {font-size:.43em;letter-spacing:-.025em}
-.metrics dt,.metrics p {font-size:15px;color:#52647e;line-height:1.4;text-wrap:balance}
+.metrics dl {display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:30px 0;border:1px solid #e8eef8;border-radius:22px;background:#ffffffef;box-shadow:0 8px 32px #254db209}
+.metrics dl div {display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding:0 12px}
+.metrics dl div+div {border-left:1px solid #e8eef8}
+.metrics dd {margin:0;color:#19366b;font-family:system-ui,sans-serif;font-size:clamp(32px,3.6vw,48px);font-weight:500;font-variant-numeric:lining-nums;letter-spacing:-.035em;line-height:1.12}
+.metrics dd span {font-size:.5em;letter-spacing:0;color:#526d9b}
+.metrics dt,.metrics p {font-size:15px;color:#52647e;line-height:1.5;text-wrap:balance}
+.metrics dt {font-family:system-ui,sans-serif;font-size:14px;font-weight:450}
 .metrics p {margin:22px auto 0}
 .metrics strong {color:var(--ink)}
 @media(max-width:780px){
