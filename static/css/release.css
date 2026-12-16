@@ -79,8 +79,6 @@ li:nth-child(3) {animation-delay:1.4s}
 .architecture p {max-width:680px;margin:0 auto 20px}
 .architecture div {overflow-x:auto}
 .architecture img {display:block;width:100%;min-width:740px}
-#sketch figure {margin:0;border-radius:24px;background:radial-gradient(#cddaf3 1px,transparent 1px) 0 0/18px 18px,#f3f7ff;text-align:center;overflow:hidden}
-#sketch svg {width:100%;height:auto;display:block;stroke:#295de0;stroke-width:3.5}
 figcaption {font-size:13px;color:#526480;padding:0 0 20px}
 #controls {border-top:1px solid var(--line)}
 .keys {width:100%;border-collapse:collapse;text-align:left}
@@ -118,9 +116,6 @@ footer {padding:35px 0;font-size:13px;color:#53627b;gap:16px;flex-wrap:wrap}
   .hero.in-view canvas {animation:tide 6s ease-in-out infinite alternate;transform-origin:50% 95%}
   .hero.in-view::before {animation:drift 8s ease-in-out infinite alternate}
   .window {transition:transform .5s ease-out;transform:perspective(1100px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
-  #sketch.in-view path {stroke-dasharray:var(--length);animation:ink 1.65s ease-in-out backwards}
-  #sketch.in-view svg>path:nth-of-type(1) {animation-delay:.45s}
-  #sketch.in-view svg>path:nth-of-type(2) {animation-delay:1.3s}
   .hero .pill:hover {box-shadow:0 10px 30px #245af34d}
   @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%) {
     body::before {
@@ -134,7 +129,7 @@ footer {padding:35px 0;font-size:13px;color:#53627b;gap:16px;flex-wrap:wrap}
     .stage {
       animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 80%;
     }
-    .feature article,#sketch figure,.keys,#setup pre {
+    .feature article,.keys,#setup pre {
       animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 20%;
     }
   }
@@ -149,7 +144,6 @@ footer {padding:35px 0;font-size:13px;color:#53627b;gap:16px;flex-wrap:wrap}
   to {transform:scale(1.07,.98) translateX(3%)}
 }
 @keyframes drift {from {transform:translateX(-6%) scale(1.2)} to {transform:translateX(9%) scale(1.25)}}
-@keyframes ink {from {stroke-dashoffset:var(--length)} to {stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){
   :root {scroll-behavior:auto}
   li,#audio span {animation:none}

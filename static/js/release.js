@@ -138,19 +138,13 @@ drawWave();
 window.addEventListener('resize', drawWave);
 
 if ('IntersectionObserver' in window) {
-  document.querySelectorAll('#sketch path').forEach(path => {
-    path.style.setProperty('--length', Math.ceil(path.getTotalLength()) + 1);
-  });
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       const section = entry.target;
       section.classList.toggle('in-view', entry.isIntersecting);
-      if (entry.isIntersecting && section.matches('#sketch')) {
-        observer.unobserve(section);
-      }
     });
   }, {threshold: .12});
-  document.querySelectorAll('.hero, #sketch').forEach(section => observer.observe(section));
+  observer.observe(document.querySelector('.hero'));
 }
 
 const stage = document.querySelector('.stage');
