@@ -34,7 +34,8 @@ em {font-style:normal}
 p {font-size:18px;line-height:1.6;color:#56657e}
 .hero p {font-size:clamp(16px,1.45vw,21px);margin:23px auto 30px}
 .hero .pill {padding:14px 25px;box-shadow:0 8px 25px #12357525}
-.intro-film {position:relative;width:min(960px,90%);margin:-104px auto clamp(32px,4vw,56px)}
+.intro-film,.metrics {width:min(864px,86%);margin-inline:auto}
+.intro-film {position:relative;margin-block:-104px clamp(24px,3vw,36px)}
 .intro-film video {display:block;width:100%;aspect-ratio:16/9;background:#10182b;border:4px solid white;border-radius:clamp(14px,2vw,24px);box-shadow:0 16px 48px #19366b24}
 .metrics {position:relative;text-align:center}
 .metrics dl {display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:30px 0;border:1px solid #e8eef8;border-radius:22px;background:#ffffffef;box-shadow:0 8px 32px #254db209}
