@@ -50,7 +50,26 @@ li:nth-child(2) {animation-delay:.7s}
 li:nth-child(3) {animation-delay:1.4s}
 @keyframes arrive {from {opacity:0;transform:translateY(8px)}}
 @keyframes pulse {from {transform:scaleY(.22)}}
-#controls {border-top:1px solid var(--line)}
+#workflow {background:linear-gradient(115deg,#10182b,#1a315b);color:white}
+#workflow small {color:#9fd6ff}
+#workflow p {color:#c4d3ee}
+.timeline {margin-left:8px}
+.timeline article {position:relative;padding:0 0 32px 32px}
+.timeline article:last-child {padding-bottom:0}
+.timeline article:not(:last-child)::before {content:'';position:absolute;left:0;top:13px;height:100%;border-left:1px solid #5677aa}
+.timeline article::after {content:'';position:absolute;left:-4px;top:8px;width:9px;height:9px;background:#99dcff;border-radius:50%;box-shadow:0 0 0 5px #3e8cff33}
+.timeline h3 {font-size:21px;line-height:1.35;margin:7px 0;letter-spacing:-.025em}
+.timeline p,details p {font-size:16px;margin:0}
+#sketch figure {margin:0;border-radius:24px;background:radial-gradient(#cddaf3 1px,transparent 1px) 0 0/18px 18px,#f3f7ff;text-align:center;overflow:hidden}
+#sketch svg {width:100%;height:auto;display:block;stroke:#295de0;stroke-width:3.5}
+figcaption {font-size:13px;color:#526480;padding:0 0 20px}
+#controls,#faq,details {border-top:1px solid var(--line)}
+#faq {align-items:start}
+summary {cursor:pointer;list-style:none;padding:18px 0;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:18px}
+summary::-webkit-details-marker {display:none}
+summary::after {content:'+';color:var(--blue)}
+details[open] summary::after {content:'−'}
+details p {padding-bottom:20px;overflow-wrap:anywhere}
 .keys div {gap:18px;border-bottom:1px solid var(--line);padding:16px 0}
 kbd {white-space:nowrap;padding:4px 10px;border-radius:7px;border:1px solid var(--line);box-shadow:0 2px #ebeff4}
 #setup {background:#10182b;color:white}

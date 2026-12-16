@@ -11,7 +11,7 @@
 <body id="top">
   <header class="wrap">
     <a class="brand" href="#top"><img src="static/images/logo.png" alt="" width="36">SkyDive-Memory</a>
-    <nav><a href="#demo">Interactive demo</a><a href="#controls">Controls</a></nav>
+    <nav><a href="#demo">Demo</a><a href="#workflow">Workflow</a><a href="#controls">Controls</a><a href="#faq">FAQ</a></nav>
     <a class="pill" href="#setup">Get started <span>↗</span></a>
   </header>
   <main>
@@ -45,6 +45,50 @@
         </div>
       </div>
     </section>
+    <section id="workflow">
+      <div class="wrap split">
+        <div>
+          <small>Example workflow · One session</small>
+          <h2>Pick up where you left off.</h2>
+          <p>You spotted a failing test just before lunch. An hour later, the terminal is buried under a dozen windows. Here’s how to get back to that exact moment.</p>
+        </div>
+        <div class="timeline">
+          <article>
+            <small>11:48 · Voice</small>
+            <h3>“Open Terminal and check the last build.”</h3>
+            <p>SkyDive can open Terminal as soon as it hears the app name, while you finish describing the task.</p>
+          </article>
+          <article>
+            <small>11:52 · Desktop agent</small>
+            <h3>“Show me the first failure.”</h3>
+            <p>It reads the build log and finds <code>test_checkout</code>. The relevant screen and the steps that led to it become part of this session’s history.</p>
+          </article>
+          <article>
+            <small>13:05 · Memory</small>
+            <h3>“What failed before lunch? Run just that test.”</h3>
+            <p>SkyDive retrieves the earlier screenshot, identifies the test and runs it again. You can compare the new output with the original error.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap split" id="sketch">
+      <div>
+        <small>Freehand drawing</small>
+        <h2>Sketch it out loud.</h2>
+        <p>“Draw a mountain range with a rising sun. Add a winding trail down to the lake.”</p>
+        <p>SkyDive can move the pointer through multiple strokes in a drawing app. Ask for another detail without starting over.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 560 300" role="img" aria-label="Line sketch of mountains, a sun, a winding trail and a lake">
+          <g stroke="#ff9055">
+            <path d="M301 119a44 44 0 1 1 79 3M339 33V17M285 51l-12-13M393 51l12-13M410 89h17M271 89h-16"/>
+          </g>
+          <path d="M32 193Q85 144 109 121L136 139 213 48 302 150 332 113 356 130 404 75 528 194M171 98l26-10 16 15 15-14 24 7M381 103l18 8 12-9 27 6"/>
+          <path d="M35 194Q189 143 316 196T533 195M60 217q76-16 112 0M91 235h64m-33 18h50M359 231h132m-108 15h76m-66 15h25M260 178C355 199 127 203 263 225S259 250 230 273"/>
+        </svg>
+        <figcaption>Illustrative sketch · Not a live recording</figcaption>
+      </figure>
+    </section>
     <section id="controls" class="wrap split">
       <div><small>Keyboard controls</small><h2>Interrupt at any time.</h2><p>Speak again to change direction, or take over with a shortcut.</p></div>
       <div class="keys">
@@ -52,6 +96,15 @@
         <div>Pause voice and screen monitoring <kbd>Esc × 2</kbd></div>
         <div>Mute or unmute the microphone <kbd>⌃ Space</kbd></div>
         <div>Toggle the control panel <kbd>⌥ Space</kbd></div>
+      </div>
+    </section>
+    <section id="faq" class="wrap split">
+      <div><small>FAQ</small><h2>Before you start.</h2></div>
+      <div>
+        <details open><summary>What does SkyDive remember?</summary><p>Within a session, you can ask about past dialogue, desktop actions and recorded screenshots. Try “Show me the screen between 11:45 and noon.” A separate session has its own history.</p></details>
+        <details><summary>Does muting also pause screen monitoring?</summary><p>No. Control–Space toggles the microphone. Press Esc twice to pause both voice and screen monitoring, or use the menu bar switch.</p></details>
+        <details><summary>Can I choose my own models?</summary><p>Yes. In Settings → Models, configure the language model and speech recognition service separately. Each needs a compatible endpoint, model name and any required API key.</p></details>
+        <details><summary>How do I check my setup?</summary><p>From the project directory, run <code>./start_app.sh doctor</code> to check endpoints and macOS permissions. Use <code>./start_app.sh stop</code> to stop the app and its local service.</p></details>
       </div>
     </section>
     <section id="setup"><div class="wrap split">
