@@ -1,30 +1,30 @@
 const examples = [
-  ['01 / Agent interaction', 'One request, several steps.',
-    'MiniSkydive breaks complex instructions into steps and follows your constraints. Ask for a change midway and it adjusts the plan.',
-    'Compare the last two builds and rerun only the new failures. Skip the slow tests.',
-    ['Compared both build logs', 'Found two new failures and skipped the slow one', 'Reran test_checkout and reported the result']],
-  ['02 / Real-time voice', 'Start speaking. Interrupt anytime.',
-    'As soon as MiniSkydive hears the app name, it can start opening it. Change your mind mid-sentence and it follows your correction.',
-    'Open Safari and search for… actually, use the local docs.',
-    ['“Open Safari” — launching Safari', '“Actually” — paused the search', 'Opened the local docs instead']],
-  ['03 / Long-term memory', 'Pick up an earlier task.',
-    'Find the screen, conversation and actions behind a past decision. Ask for a time range to search the current session’s recorded history.',
-    'Which test was I looking at before lunch? Show me the screenshot.',
-    ['Searched this session from 11:30 to noon', 'Retrieved the 11:52 screen capture', 'You were reviewing the checkout error.']]
+  ['01 / Complex instructions', 'Turn a poem into a video.',
+    'MiniSkydive turns a single request into a video explaining a classical Chinese poem. Follow each step on screen, from drafting the commentary to assembling the final cut.',
+    'Make a video explaining this poem line by line. Show me each step as you work.',
+    ['Outlined the meaning of each line', 'Paired the commentary with visuals', 'Assembled the finished video']],
+  ['02 / Voice interruption', 'Change course mid-sentence.',
+    'Ask MiniSkydive to open a paper and summarize it. Interrupt to ask about the experiments, and it stops the summary and turns to the results.',
+    'Open this paper and summarize it… Wait, what do the experiments actually show?',
+    ['Opened the paper and started a summary', 'Paused at “Wait” and found the experiments', 'Explained what the results support']],
+  ['03 / Long-term memory', 'Which cup hides the ball?',
+    'In the Chinese shell game San Xian Gui Dong, the final frame alone gives no answer. MiniSkydive recalls earlier moves to track the ball and pick the right cup.',
+    'Remember where the ball started. Which cup is it under now?',
+    ['Recalled the starting position', 'Traced the swaps across earlier frames', 'Picked the correct cup and cleared the level']]
 ];
 const chineseExamples = [
-  ['01 / 智能体交互', '听懂复杂指令，分步完成任务。',
-    'MiniSkydive 能拆解多步任务，按你指定的条件执行。中途补充要求，它也会相应调整计划。',
-    '对比最近两次构建，只重跑新增的失败用例。慢测试就跳过吧。',
-    ['已对比两次构建日志', '发现两个新增失败用例，已跳过其中的慢测试', '已重跑 test_checkout 并汇报结果']],
-  ['02 / 实时语音', '开口即响应，随时能打断。',
-    '听到应用名称，MiniSkydive 就能开始打开它。说到一半改了主意？直接说出新的要求即可。',
-    '打开 Safari，搜索一下……等等，还是查本地文档吧。',
-    ['“打开 Safari”——正在启动浏览器', '“等等”——已暂停搜索', '已改为打开本地文档']],
-  ['03 / 长时记忆', '找回现场，接着上次的任务继续。',
-    '指定时间范围，找回当前会话中的屏幕截图、对话和操作，回顾当时做决定的依据。',
-    '午饭前我在看哪个测试？把当时的截图找出来。',
-    ['已检索当前会话中 11:30 至 12:00 的记录', '已找到 11:52 的屏幕截图', '当时你正在查看结账流程的报错。']]
+  ['01 / 复杂指令', '把一首古诗做成讲解视频。',
+    '一句话交代任务，MiniSkydive 就会拆解制作流程。从逐句撰写解说词、搭配画面到合成视频，屏幕上实时显示每一步的进度。',
+    '把这首古诗做成逐句讲解的视频，边做边在屏幕上显示步骤。',
+    ['逐句梳理诗意，撰写解说词', '为每句解说搭配画面', '合成古诗讲解视频']],
+  ['02 / 语音打断', '读论文时，随时插话追问。',
+    '让 MiniSkydive 打开论文做摘要。中途说一句“等等，先看实验”，它就会停下总结，翻到实验部分，分析结果能说明什么。',
+    '打开这篇论文，帮我总结一下……等等，先看看实验结果说明了什么？',
+    ['打开论文，开始总结', '听到“等等”，暂停总结并定位实验部分', '分析实验结果支持哪些结论']],
+  ['03 / 长程记忆', '记住每次换位，通关三仙归洞。',
+    '只看最后一帧，很难猜出球藏在哪个碗下。MiniSkydive 能回忆之前的画面，追踪每次换位，选对藏球的碗。',
+    '记住球一开始的位置。现在它在哪个碗下面？',
+    ['回忆小球最初的位置', '结合之前的画面，追踪每次换位', '选中藏球的碗，成功过关']]
 ];
 const tabs = document.querySelectorAll('.options button');
 const video = document.getElementById('demo-video');
