@@ -12,12 +12,26 @@ const examples = [
     'What was on my screen just before lunch?',
     ['Searched this session from 11:30 to noon', 'Retrieved the 11:52 screen capture', 'You were reviewing the checkout error.']]
 ];
+const chineseExamples = [
+  ['01 / 桌面智能体', '从一句话到执行结果。',
+    'MiniSkydive 可以在应用和终端之间切换，检查项目、运行测试，核对输出后再向你汇报。',
+    '上一次构建中，哪个测试失败了？',
+    ['已在终端打开项目', '已读取最新构建日志', '发现一项失败的测试：test_checkout']],
+  ['02 / 流式语音', '话还没说完，操作已经开始。',
+    '听到应用名称，MiniSkydive 就能开始打开它。说到一半改了主意？直接说出新的要求即可。',
+    '打开 Safari，搜索一下……等等，还是查本地文档吧。',
+    ['“打开 Safari”——正在启动浏览器', '“等等”——已暂停搜索', '已改为打开本地文档']],
+  ['03 / 长时记忆', '回到刚才的工作现场。',
+    '指定时间范围，找回当前会话中的屏幕截图、对话和操作，回顾当时做决定的依据。',
+    '午饭前我的屏幕上是什么？',
+    ['已检索当前会话中 11:30 至 12:00 的记录', '已找到 11:52 的屏幕截图', '当时你正在查看结账流程的报错。']]
+];
 const tabs = document.querySelectorAll('.options button');
 let selected = 0;
 function showExample(index) {
   selected = index;
   tabs.forEach((tab, position) => tab.setAttribute('aria-pressed', position === index));
-  const example = examples[index];
+  const example = (document.documentElement.lang === 'zh-CN' ? chineseExamples : examples)[index];
   ['label', 'headline', 'description', 'prompt'].forEach((id, position) => {
     document.getElementById(id).textContent = example[position];
   });
@@ -39,7 +53,37 @@ function showExample(index) {
 }
 tabs.forEach((tab, index) => tab.addEventListener('click', () => showExample(index)));
 document.getElementById('replay').addEventListener('click', () => showExample(selected));
-showExample(0);
+const languageButton = document.getElementById('language');
+const localized = Array.from(document.querySelectorAll('[data-zh]'), element => ({
+  element, english: element.innerHTML
+}));
+const diagram = document.querySelector('.architecture img');
+const englishAlt = diagram.alt;
+const accessibleLabels = Array.from(document.querySelectorAll('[data-label-zh]'), element => ({
+  element, english: element.getAttribute('aria-label')
+}));
+function setLanguage(chinese) {
+  document.documentElement.lang = chinese ? 'zh-CN' : 'en';
+  languageButton.textContent = chinese ? 'EN' : '中文';
+  languageButton.lang = chinese ? 'en' : 'zh-CN';
+  languageButton.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到中文');
+  localized.forEach(({element, english}) => {
+    element.innerHTML = chinese ? element.dataset.zh : english;
+  });
+  accessibleLabels.forEach(({element, english}) => {
+    element.setAttribute('aria-label', chinese ? element.dataset.labelZh : english);
+  });
+  diagram.src = chinese ? 'static/images/workflow.zh.svg' : 'static/images/workflow.svg';
+  diagram.alt = chinese ? '流式语音转写后，智能体规划下一步，由执行器操作 Mac。屏幕变化反馈给智能体，会话记忆保存并检索历史操作和截图。' : englishAlt;
+  showExample(selected);
+}
+let savedLanguage;
+try { savedLanguage = localStorage.getItem('miniskydive.language'); } catch (error) {}
+setLanguage(savedLanguage === 'zh-CN');
+languageButton.addEventListener('click', () => {
+  setLanguage(document.documentElement.lang !== 'zh-CN');
+  try { localStorage.setItem('miniskydive.language', document.documentElement.lang); } catch (error) {}
+});
 
 const canvas = document.querySelector('canvas');
 function drawWave() {
