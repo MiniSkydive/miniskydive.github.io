@@ -93,6 +93,29 @@ footer {padding:35px 0;font-size:13px;color:#53627b;gap:16px;flex-wrap:wrap}
   .hero br {display:none}
   .hero p {max-width:340px}
 }
+.hero,.stage,#workflow {position:relative;isolation:isolate;overflow:hidden}
+.hero::before,.stage::before,#workflow::before {content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero::before {background:radial-gradient(ellipse at 12% 60%,#60ccff42,transparent 35%),radial-gradient(ellipse at 91% 57%,#9a81ff38,transparent 34%)}
+.stage::before {background:radial-gradient(circle at var(--light-x,25%) var(--light-y,20%),#fff,transparent 46%)}
+#workflow::before {background:radial-gradient(ellipse at 30% 90%,#3278ff38,transparent 55%)}
+@media(prefers-reduced-motion:no-preference){
+  .hero.in-view canvas {animation:tide 9s ease-in-out infinite alternate;transform-origin:50% 95%}
+  .hero.in-view::before,#workflow.in-view::before {animation:drift 12s ease-in-out infinite alternate}
+  .window {transition:transform .5s ease-out;transform:perspective(1100px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+  .timeline article.in-view {animation:rise .75s ease-out both}
+  #sketch.in-view path {stroke-dasharray:var(--length);animation:ink 1.65s ease-in-out backwards}
+  #sketch.in-view svg>path:nth-of-type(1) {animation-delay:.45s}
+  #sketch.in-view svg>path:nth-of-type(2) {animation-delay:1.3s}
+  .hero .pill:hover {box-shadow:0 10px 30px #245af34d}
+}
+@keyframes tide {
+  from {transform:scale(1.06,.94) translateX(-2%)}
+  50% {transform:scale(1.12,1.03) translateX(1%)}
+  to {transform:scale(1.07,.98) translateX(3%)}
+}
+@keyframes drift {from {transform:translateX(-6%) scale(1.2)} to {transform:translateX(9%) scale(1.25)}}
+@keyframes rise {from {opacity:.15;transform:translateY(18px)}}
+@keyframes ink {from {stroke-dashoffset:var(--length)} to {stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){
   :root {scroll-behavior:auto}
   li,#audio span {animation:none}

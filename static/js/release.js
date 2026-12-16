@@ -75,3 +75,35 @@ function drawWave() {
 }
 drawWave();
 window.addEventListener('resize', drawWave);
+
+if ('IntersectionObserver' in window) {
+  document.querySelectorAll('#sketch path').forEach(path => {
+    path.style.setProperty('--length', Math.ceil(path.getTotalLength()) + 1);
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const section = entry.target;
+      section.classList.toggle('in-view', entry.isIntersecting);
+      if (entry.isIntersecting && section.matches('#sketch, .timeline article')) {
+        observer.unobserve(section);
+      }
+    });
+  }, {threshold: .12});
+  document.querySelectorAll('.hero, #workflow, .timeline article, #sketch').forEach(section => observer.observe(section));
+}
+
+const stage = document.querySelector('.stage');
+const interactive = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+stage.addEventListener('pointermove', event => {
+  if (!interactive.matches) return;
+  const bounds = stage.getBoundingClientRect();
+  const horizontal = (event.clientX - bounds.left) / bounds.width;
+  const vertical = (event.clientY - bounds.top) / bounds.height;
+  stage.style.setProperty('--light-x', horizontal * 100 + '%');
+  stage.style.setProperty('--light-y', vertical * 100 + '%');
+  stage.style.setProperty('--yaw', (horizontal - .5) * 6 + 'deg');
+  stage.style.setProperty('--pitch', (.5 - vertical) * 6 + 'deg');
+});
+stage.addEventListener('pointerleave', () => {
+  ['--yaw', '--pitch', '--light-x', '--light-y'].forEach(name => stage.style.removeProperty(name));
+});
