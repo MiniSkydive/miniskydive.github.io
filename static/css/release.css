@@ -165,5 +165,5 @@ html:lang(zh) small {letter-spacing:.04em}
 .stage.has-video {padding:3%}
 @media(max-width:780px){.options button {flex:1;line-height:1.35;text-wrap:balance}}
 .preview-credit {display:none}
-.intro-film .preview-credit,.has-video .preview-credit {display:block;margin-top:8px;text-align:center;font-size:13px;color:#162a50}
+.has-video .preview-credit {display:block;margin-top:8px;text-align:center;font-size:13px;color:#162a50}
 .preview-credit a {text-decoration:underline}
