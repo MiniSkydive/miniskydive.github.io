@@ -1,10 +1,10 @@
 const examples = [
   ['01 / Desktop Agent', 'From a request to a result.',
-    'SkyDive moves between apps and the terminal. It can inspect a project, run a test and check the output before reporting back.',
+    'MiniSkydive moves between apps and the terminal. It can inspect a project, run a test and check the output before reporting back.',
     'Which test failed in the last build?',
     ['Opened the project in Terminal', 'Read the latest build log', 'Found one failure: test_checkout']],
   ['02 / Streaming voice', 'It starts before you finish.',
-    'As soon as SkyDive hears the app name, it can start opening it. Change your mind mid-sentence and it follows your correction.',
+    'As soon as MiniSkydive hears the app name, it can start opening it. Change your mind mid-sentence and it follows your correction.',
     'Open Safari and search for… actually, use the local docs.',
     ['“Open Safari” — launching Safari', '“Actually” — paused the search', 'Opened the local docs instead']],
   ['03 / Long-horizon memory', 'Go back to the moment.',
