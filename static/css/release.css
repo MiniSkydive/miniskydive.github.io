@@ -57,6 +57,10 @@ li:nth-child(2) {animation-delay:.7s}
 li:nth-child(3) {animation-delay:1.4s}
 @keyframes arrive {from {opacity:0;transform:translateY(8px)}}
 @keyframes pulse {from {transform:scaleY(.22)}}
+.architecture {text-align:center;padding:44px 0 64px;border-top:1px solid var(--line)}
+.architecture p {max-width:680px;margin:0 auto 20px}
+.architecture div {overflow-x:auto}
+.architecture img {display:block;width:100%;min-width:740px}
 #workflow {background:linear-gradient(115deg,#10182b,#1a315b);color:white}
 #workflow small {color:#9fd6ff}
 #workflow p {color:#c4d3ee}

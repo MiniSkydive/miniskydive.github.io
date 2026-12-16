@@ -21,7 +21,7 @@
       <div class="intro">
         <small><i></i> Voice &amp; vision for macOS</small>
         <h1>MiniSkydive<span class="subtitle"> An Open-Source Exploration of <em>OpenAI's Skydive</em></span></h1>
-        <p>A desktop agent that starts working as you speak<br> and remembers where you left off.</p>
+        <p>A real-time desktop agent that acts as you speak,<br> continuously monitors your screen and remembers where you left off.<br> Choose your language and speech recognition models independently.</p>
         <div class="resources">
           <a class="pill" href="#demo">Explore the demo <span>↓</span></a>
           <a class="resource" href="https://github.com/Clare-Nie/SkyDive-Memory">
@@ -52,6 +52,14 @@
             <ol></ol>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="wrap architecture" id="architecture">
+      <small>System architecture</small>
+      <h2>From speech to action.</h2>
+      <p>MiniSkydive uses screen updates and past actions to decide what to do next.</p>
+      <div tabindex="0" role="region" aria-label="Agent workflow, scroll horizontally on small screens">
+        <img src="static/images/workflow.svg" alt="Streaming speech becomes a partial transcript. The agent plans a command, the executor acts on the Mac, and updated screen frames feed back into planning. Session memory stores and retrieves past actions and screenshots.">
       </div>
     </section>
     <section id="workflow">

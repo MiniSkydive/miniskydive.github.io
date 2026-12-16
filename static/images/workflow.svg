@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 330" role="img" aria-labelledby="title desc">
+  <title id="title">MiniSkydive agent loop</title>
+  <desc id="desc">Voice transcripts and updated screen frames guide planning. The executor acts on the Mac. Session history supports recall.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#3563db"/></marker>
+    <style>
+      text{font:15px Arial,sans-serif;text-anchor:middle;fill:#52647e}
+      .name{font-size:19px;font-weight:600;fill:#142447}
+      .wire{stroke:#3563db;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      rect{fill:#f5f8ff;stroke:#cad9f6;stroke-width:1.5;rx:15px}
+    </style>
+  </defs>
+  <path class="wire" d="M216 149H286"/>
+  <path class="wire" d="M496 149H566"/>
+  <path class="wire" d="M776 149H846"/>
+  <path class="wire" d="M950 101V54Q950 39 935 39H407Q392 39 392 54V99"/>
+  <text x="671" y="27">Screen changes · timestamped frames</text>
+  <path class="wire" marker-start="url(#arrow)" d="M392 199V249"/>
+  <path class="wire" stroke-dasharray="5 5" d="M672 197V271Q672 286 657 286H556"/>
+  <text x="775" y="254">Action results</text>
+  <g transform="translate(8 102)">
+    <rect width="208" height="94"/><text class="name" x="104" y="40">Streaming voice</text><text x="104" y="66">Partial transcripts</text>
+  </g>
+  <g transform="translate(288 102)">
+    <rect width="208" height="94" style="fill:#245af3;stroke:#245af3"/><text class="name" x="104" y="40" style="fill:white">Agent</text><text x="104" y="66" style="fill:white">Plan the next step</text>
+  </g>
+  <g transform="translate(568 102)">
+    <rect width="208" height="94"/><text class="name" x="104" y="40">Executor</text><text x="104" y="66">Mouse, keys, shell</text>
+  </g>
+  <g transform="translate(848 102)">
+    <rect width="204" height="94"/><text class="name" x="102" y="40">Your Mac</text><text x="102" y="66">Apps and terminal</text>
+  </g>
+  <rect x="232" y="251" width="320" height="71" style="fill:#f3f1ff;stroke:#d8d1ff"/>
+  <text class="name" x="392" y="280">Session memory</text>
+  <text x="392" y="304">Dialogue, actions and screenshots</text>
+  <text x="476" y="230">Save &amp; recall</text>
+</svg>
