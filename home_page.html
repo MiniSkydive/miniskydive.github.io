@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyDive-Memory | You Speak, I Act</title>
+  <link rel="icon" href="static/images/logo.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/leaderboard.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+</head>
+<body>
+<nav class="navbar" aria-label="Main navigation">
+  <div class="navbar-brand">
+    <button class="navbar-burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link" href="#capabilities">🔥 Explore SkyDive-Memory</a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="#agent">Desktop Agent</a>
+          <a class="navbar-item" href="#voice">Fast Voice Response</a>
+          <a class="navbar-item" href="#memory">Long-Horizon Memory</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title is-bold">
+            <img src="static/images/logo.png" style="width:1.6em;vertical-align:middle" alt="">
+            <span style="vertical-align:middle">SkyDive-Memory</span>
+          </h1>
+          <h2 class="subtitle is-3 publication-subtitle" style="margin-bottom:20px;">
+            You Speak, I Act<br>A Real-Time Voice &amp; Vision Desktop Agent for macOS
+          </h2>
+          <div class="is-size-5 publication-authors" style="width:80%;margin:20px auto;">
+            <span class="author-block" style="font-size:24px"><a href="https://github.com/Clare-Nie/SkyDive-Memory">SkyDive-Memory Team</a></span>
+          </div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <a class="external-link button is-normal is-rounded is-dark" href="https://github.com/Clare-Nie/SkyDive-Memory"><span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a>
+              <a class="external-link button is-normal is-rounded is-dark" href="#capabilities">Capabilities</a>
+              <a class="external-link button is-normal is-rounded is-dark" href="#examples">Examples</a>
+              <a class="external-link button is-normal is-rounded is-dark" href="#quick-start">Quick Start</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container" style="margin-bottom:2vh;">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Introduction</h2>
+        <div class="content has-text-justified">
+          <p>“What was that error I saw before lunch?” With <strong>SkyDive-Memory</strong>, you can ask your Mac to find the original screenshot, open the relevant project and check the logs. You don’t need to remember which window was open or copy the error into a chat.</p>
+          <p>The <strong>desktop agent</strong> works across apps and the terminal. <strong>Streaming voice</strong> lets it prepare an app while you’re still speaking. <strong>Long-horizon memory</strong> connects what you said, what the agent did and what appeared on screen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="capabilities">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-full has-text-centered content">
+        <h2 class="title is-3">Core Capabilities</h2>
+        <table id="results" style="margin-left:auto;margin-right:auto;">
+          <thead><tr><th>Capability</th><th>What you say</th><th>What SkyDive-Memory can do</th></tr></thead>
+          <tbody>
+            <tr><th>Desktop Agent</th><td>“Find the failing test and run it again.”</td><td>Read the log, locate the test and check the new result.</td></tr>
+            <tr><th>Fast Voice Response</th><td>“Open Safari and look up … actually, use the local docs.”</td><td>Prepare Safari mid-sentence, then follow your correction.</td></tr>
+            <tr><th>Long-Horizon Memory</th><td>“Show me the error from 11:30.”</td><td>Retrieve the recorded screenshot and actions around that time.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="hero is-light is-small" id="examples">
+  <div class="hero-body has-text-centered"><h1 class="title is-1 mathvista_other">SkyDive-Memory in Action</h1></div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths" style="width:100%;">
+        <h2 class="title is-3">Example Commands</h2>
+        <div id="results-carousel" class="carousel results-carousel">
+          <div class="content has-text-centered">
+            <img src="static/images/framework.svg#svgView(viewBox(722,124,320,278))" width="480" alt="Desktop actions, freehand drawing and project tools">
+            <p style="margin-bottom:30px;">“Open the project, check the build log and tell me which step failed.”</p>
+          </div>
+          <div class="content has-text-centered">
+            <img src="static/images/framework.svg#svgView(viewBox(38,124,320,278))" width="480" alt="Streaming voice and spoken corrections">
+            <p style="margin-bottom:30px;">“Open the browser and search for that error. Wait, search the project first.”</p>
+          </div>
+          <div class="content has-text-centered">
+            <img src="static/images/framework.svg#svgView(viewBox(380,124,320,278))" width="480" alt="Recall by time range within a session">
+            <p style="margin-bottom:30px;">“Show me what was on screen just before I restarted the build.”</p>
+          </div>
+        </div>
+        <h2 class="title is-3" style="margin-top:30px;">Capabilities Overview</h2>
+        <img src="static/images/framework.svg" style="max-width:60%;" alt="SkyDive-Memory voice, memory and desktop agent capabilities">
+      </div>
+    </div>
+  </div>
+</section>
+<section class="hero is-light is-small">
+  <div class="hero-body has-text-centered"><h1 class="title is-1 mathvista_other">How It Works</h1></div>
+</section>
+<section class="section">
+  <div class="container has-text-centered">
+    <div class="columns is-centered"><div class="column is-four-fifths content">
+      <h2 class="title is-3" id="agent">Desktop Agent</h2>
+      <p>For a quick edit, the agent can click, type, scroll or draw directly in an app. For a build failure, it can inspect project files, run a command in the terminal and check the output before reporting back.</p>
+      <h2 class="title is-3" id="voice">Fast Voice Response</h2>
+      <p>As soon as the agent hears “Open Safari,” it can start opening the browser while you finish describing what to look up. Speak again to change direction, or press <kbd>Esc</kbd> to stop the task.</p>
+      <h2 class="title is-3" id="memory">Long-Horizon Memory</h2>
+      <p>Ask for a time range to review the conversation, desktop actions and original screenshots together. Each session keeps its own history, so a question about one project stays in that project’s context.</p>
+    </div></div>
+  </div>
+</section>
+<section class="hero is-light is-small" id="quick-start">
+  <div class="hero-body has-text-centered"><h1 class="title is-1 mathvista_other">Quick Start</h1></div>
+</section>
+<section class="section">
+  <div class="container is-max-desktop content">
+    <p>On macOS 14 or later, install Xcode Command Line Tools and Python 3.11+ or uv. You’ll need access to the project repository and compatible language and speech recognition endpoints.</p>
+    <pre><code>git clone https://github.com/Clare-Nie/SkyDive-Memory.git
+cd SkyDive-Memory
+./install.sh
+./start_app.sh</code></pre>
+    <p>Open <strong>Settings → Models</strong> to configure your endpoints and API key. On first launch, review the Microphone, Accessibility and Screen Recording permissions in macOS.</p>
+  </div>
+</section>
+<footer class="footer">
+  <div class="columns is-centered"><div class="column is-8 content">
+    <p style="text-align:center;">Adapted from <a href="https://github.com/ltBai/video-mme.github.io">Video-MME</a> and <a href="https://mathvista.github.io/">MathVista</a> under the <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+  </div></div>
+</footer>
+<script>
+  const burger = document.querySelector('.navbar-burger');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('is-active');
+    burger.setAttribute('aria-expanded', document.querySelector('.navbar-menu').classList.toggle('is-active'));
+  });
+  bulmaCarousel.attach('.carousel', { slidesToShow: 1, slidesToScroll: 1, infinite: true, autoplay: false });
+</script>
+</body>
+</html>
