@@ -161,6 +161,6 @@ html:lang(zh) small {letter-spacing:.04em}
   header.wrap {width:95%}
 }
 @media(max-width:350px){.header-actions .pill {display:none}}
-#demo-video {width:100%;aspect-ratio:16/9;background:#10182b;border-radius:14px;vertical-align:middle}
+#demo-video {width:100%;aspect-ratio:16/9;background:#10182b;border:0;border-radius:14px;vertical-align:middle}
 .stage.has-video {padding:3%}
 @media(max-width:780px){.options button {flex:1;line-height:1.35;text-wrap:balance}}

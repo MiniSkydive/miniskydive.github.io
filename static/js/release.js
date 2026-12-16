@@ -30,25 +30,22 @@ const tabs = document.querySelectorAll('.options button');
 const video = document.getElementById('demo-video');
 const simulation = document.querySelector('.stage .window');
 const replay = document.getElementById('replay');
-function setVideo(source) {
+function setVideo(videoId) {
+  const source = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` : '';
   if (source === (video.getAttribute('src') || '')) return;
-  video.pause();
   if (source) video.src = source;
   else video.removeAttribute('src');
   video.hidden = !source;
   simulation.hidden = replay.hidden = Boolean(source);
   video.parentElement.classList.toggle('has-video', Boolean(source));
-  video.load();
 }
-video.addEventListener('error', () => {
-  if (video.error) setVideo('');
-});
 let selected = 0;
 function showExample(index) {
   selected = index;
   setVideo(tabs[index].dataset.video);
   tabs.forEach((tab, position) => tab.setAttribute('aria-pressed', position === index));
   const example = (document.documentElement.lang === 'zh-CN' ? chineseExamples : examples)[index];
+  video.title = example[1];
   ['label', 'headline', 'description', 'prompt'].forEach((id, position) => {
     document.getElementById(id).textContent = example[position];
   });
