@@ -1,35 +1,52 @@
 const examples = [
-  ['01 / Desktop Agent', 'From a request to a result.',
-    'MiniSkydive moves between apps and the terminal. It can inspect a project, run a test and check the output before reporting back.',
-    'Which test failed in the last build?',
-    ['Opened the project in Terminal', 'Read the latest build log', 'Found one failure: test_checkout']],
-  ['02 / Streaming voice', 'It starts before you finish.',
+  ['01 / Agent interaction', 'One request, several steps.',
+    'MiniSkydive breaks complex instructions into steps and follows your constraints. Ask for a change midway and it adjusts the plan.',
+    'Compare the last two builds and rerun only the new failures. Skip the slow tests.',
+    ['Compared both build logs', 'Found two new failures and skipped the slow one', 'Reran test_checkout and reported the result']],
+  ['02 / Real-time voice', 'Start speaking. Interrupt anytime.',
     'As soon as MiniSkydive hears the app name, it can start opening it. Change your mind mid-sentence and it follows your correction.',
     'Open Safari and search for… actually, use the local docs.',
     ['“Open Safari” — launching Safari', '“Actually” — paused the search', 'Opened the local docs instead']],
-  ['03 / Long-horizon memory', 'Go back to the moment.',
+  ['03 / Long-term memory', 'Pick up an earlier task.',
     'Find the screen, conversation and actions behind a past decision. Ask for a time range to search the current session’s recorded history.',
-    'What was on my screen just before lunch?',
+    'Which test was I looking at before lunch? Show me the screenshot.',
     ['Searched this session from 11:30 to noon', 'Retrieved the 11:52 screen capture', 'You were reviewing the checkout error.']]
 ];
 const chineseExamples = [
-  ['01 / 桌面智能体', '从一句话到执行结果。',
-    'MiniSkydive 可以在应用和终端之间切换，检查项目、运行测试，核对输出后再向你汇报。',
-    '上一次构建中，哪个测试失败了？',
-    ['已在终端打开项目', '已读取最新构建日志', '发现一项失败的测试：test_checkout']],
-  ['02 / 流式语音', '话还没说完，操作已经开始。',
+  ['01 / 智能体交互', '听懂复杂指令，分步完成任务。',
+    'MiniSkydive 能拆解多步任务，按你指定的条件执行。中途补充要求，它也会相应调整计划。',
+    '对比最近两次构建，只重跑新增的失败用例。慢测试就跳过吧。',
+    ['已对比两次构建日志', '发现两个新增失败用例，已跳过其中的慢测试', '已重跑 test_checkout 并汇报结果']],
+  ['02 / 实时语音', '开口即响应，随时能打断。',
     '听到应用名称，MiniSkydive 就能开始打开它。说到一半改了主意？直接说出新的要求即可。',
     '打开 Safari，搜索一下……等等，还是查本地文档吧。',
     ['“打开 Safari”——正在启动浏览器', '“等等”——已暂停搜索', '已改为打开本地文档']],
-  ['03 / 长时记忆', '回到刚才的工作现场。',
+  ['03 / 长时记忆', '找回现场，接着上次的任务继续。',
     '指定时间范围，找回当前会话中的屏幕截图、对话和操作，回顾当时做决定的依据。',
-    '午饭前我的屏幕上是什么？',
+    '午饭前我在看哪个测试？把当时的截图找出来。',
     ['已检索当前会话中 11:30 至 12:00 的记录', '已找到 11:52 的屏幕截图', '当时你正在查看结账流程的报错。']]
 ];
 const tabs = document.querySelectorAll('.options button');
+const video = document.getElementById('demo-video');
+const simulation = document.querySelector('.stage .window');
+const replay = document.getElementById('replay');
+function setVideo(source) {
+  if (source === (video.getAttribute('src') || '')) return;
+  video.pause();
+  if (source) video.src = source;
+  else video.removeAttribute('src');
+  video.hidden = !source;
+  simulation.hidden = replay.hidden = Boolean(source);
+  video.parentElement.classList.toggle('has-video', Boolean(source));
+  video.load();
+}
+video.addEventListener('error', () => {
+  if (video.error) setVideo('');
+});
 let selected = 0;
 function showExample(index) {
   selected = index;
+  setVideo(tabs[index].dataset.video);
   tabs.forEach((tab, position) => tab.setAttribute('aria-pressed', position === index));
   const example = (document.documentElement.lang === 'zh-CN' ? chineseExamples : examples)[index];
   ['label', 'headline', 'description', 'prompt'].forEach((id, position) => {
@@ -52,7 +69,7 @@ function showExample(index) {
   }
 }
 tabs.forEach((tab, index) => tab.addEventListener('click', () => showExample(index)));
-document.getElementById('replay').addEventListener('click', () => showExample(selected));
+replay.addEventListener('click', () => showExample(selected));
 const languageButton = document.getElementById('language');
 const localized = Array.from(document.querySelectorAll('[data-zh]'), element => ({
   element, english: element.innerHTML
@@ -128,12 +145,12 @@ if ('IntersectionObserver' in window) {
     entries.forEach(entry => {
       const section = entry.target;
       section.classList.toggle('in-view', entry.isIntersecting);
-      if (entry.isIntersecting && section.matches('#sketch, .timeline article')) {
+      if (entry.isIntersecting && section.matches('#sketch')) {
         observer.unobserve(section);
       }
     });
   }, {threshold: .12});
-  document.querySelectorAll('.hero, #workflow, .timeline article, #sketch').forEach(section => observer.observe(section));
+  document.querySelectorAll('.hero, #sketch').forEach(section => observer.observe(section));
 }
 
 const stage = document.querySelector('.stage');

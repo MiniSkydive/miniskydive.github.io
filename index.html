@@ -12,7 +12,7 @@
 <body id="top">
   <header class="wrap">
     <a class="brand" href="#top"><img src="static/images/logo.png" alt="" width="36">MiniSkydive</a>
-    <nav><a href="#demo" data-zh="演示">Demo</a><a href="#workflow" data-zh="工作流">Workflow</a><a href="#controls" data-zh="快捷键">Controls</a></nav>
+    <nav><a href="#demo" data-zh="演示">Demo</a><a href="#architecture" data-zh="系统架构">Architecture</a><a href="#controls" data-zh="快捷键">Controls</a></nav>
     <div class="header-actions">
       <button id="language" type="button" lang="zh-CN" aria-label="切换到中文">中文</button>
       <a class="pill" href="#setup" data-zh="快速开始 &lt;span&gt;↗&lt;/span&gt;">Get started <span>↗</span></a>
@@ -27,9 +27,9 @@
         <p data-zh="一个边听边做的实时桌面智能体，&lt;br&gt;持续感知屏幕变化，记住上次的工作进度。&lt;br&gt;语言模型和语音识别模型可分别选择。">A real-time desktop agent that acts as you speak,<br> continuously monitors your screen and remembers where you left off.</p>
         <div class="resources">
           <a class="pill" href="#demo" data-zh="体验演示 &lt;span&gt;↓&lt;/span&gt;">Explore the demo <span>↓</span></a>
-          <a class="resource" href="https://github.com/Clare-Nie/SkyDive-Memory">
+          <a class="resource" href="https://github.com/MiG-NJU/MiniSkydive">
             <span class="fab fa-github" aria-hidden="true"></span>
-            <span>GitHub<small data-zh="私有仓库">Private repository</small></span>
+            <span>GitHub<small data-zh="项目源码">Source code</small></span>
           </a>
           <span class="resource report">
             <b>arXiv</b><span data-zh="技术报告&lt;small&gt;即将发布&lt;/small&gt;">Technical report<small>Coming soon</small></span>
@@ -48,9 +48,9 @@
     </section>
     <section class="wrap" id="demo">
       <div class="options" aria-label="Choose a demo" data-label-zh="选择演示" role="group">
-        <button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 3l16 9-7 1-3 7zM13 13l7 8"/></svg><span data-zh="桌面智能体">Desktop Agent</span></button>
-        <button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></svg><span data-zh="语音">Voice</span></button>
-        <button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-5v6l4 2"/></svg><span data-zh="记忆">Memory</span></button>
+        <button aria-pressed="true" data-video=""><svg viewBox="0 0 24 24"><path d="M4 3l16 9-7 1-3 7zM13 13l7 8"/></svg><span data-zh="智能体交互">Agent Interaction</span></button>
+        <button aria-pressed="false" data-video=""><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></svg><span data-zh="语音响应与打断">Voice &amp; Interruption</span></button>
+        <button aria-pressed="false" data-video=""><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-5v6l4 2"/></svg><span data-zh="长时记忆">Long-Term Memory</span></button>
       </div>
       <div class="feature">
         <article aria-live="polite">
@@ -58,6 +58,7 @@
           <button id="replay" data-zh="↻ 重新播放">↻ &nbsp; Replay example</button>
         </article>
         <div class="stage">
+          <video id="demo-video" controls playsinline preload="metadata" aria-labelledby="headline" hidden></video>
           <div class="window">
             <div class="bar"><b></b>MiniSkydive <span data-zh="模拟演示">Simulation</span></div>
             <div class="chat"><div id="audio"></div><strong id="prompt"></strong></div>
@@ -72,32 +73,6 @@
       <p data-zh="MiniSkydive 结合屏幕变化和历史操作，决定下一步怎么做。">MiniSkydive uses screen updates and past actions to decide what to do next.</p>
       <div tabindex="0" role="region" aria-label="Agent workflow, scroll horizontally on small screens" data-label-zh="智能体工作流，小屏幕可横向滚动">
         <img src="static/images/workflow.svg" alt="Streaming speech becomes a partial transcript. The agent plans a command, the executor acts on the Mac, and updated screen frames feed back into planning. Session memory stores and retrieves past actions and screenshots.">
-      </div>
-    </section>
-    <section id="workflow">
-      <div class="wrap split">
-        <div>
-          <small data-zh="工作流示例 · 同一会话">Example workflow · One session</small>
-          <h2 data-zh="接着上次的进度继续">Pick up where you left off.</h2>
-          <p data-zh="午饭前你发现一项测试失败了。一小时后，终端已被十几个窗口挡住。怎么找回当时的报错？">You spotted a failing test just before lunch. An hour later, the terminal is buried under a dozen windows. Here’s how to get back to that exact moment.</p>
-        </div>
-        <div class="timeline">
-          <article>
-            <small data-zh="11:48 · 语音">11:48 · Voice</small>
-            <h3 data-zh="“打开终端，检查上一次构建。”">“Open Terminal and check the last build.”</h3>
-            <p data-zh="刚听到应用名称，MiniSkydive 就能打开终端，不用等你说完。">MiniSkydive can open Terminal as soon as it hears the app name, while you finish describing the task.</p>
-          </article>
-          <article>
-            <small data-zh="11:52 · 桌面智能体">11:52 · Desktop agent</small>
-            <h3 data-zh="“给我看看第一个报错。”">“Show me the first failure.”</h3>
-            <p data-zh="智能体读取构建日志，定位到 &lt;code&gt;test_checkout&lt;/code&gt;。相关截图和操作步骤会保存在当前会话中。">It reads the build log and finds <code>test_checkout</code>. The relevant screen and the steps that led to it become part of this session’s history.</p>
-          </article>
-          <article>
-            <small data-zh="13:05 · 记忆">13:05 · Memory</small>
-            <h3 data-zh="“午饭前哪个测试失败了？单独再跑一次。”">“What failed before lunch? Run just that test.”</h3>
-            <p data-zh="MiniSkydive 找回当时的截图，确认失败的测试并重新运行。你可以对照原始报错查看新结果。">MiniSkydive retrieves the earlier screenshot, identifies the test and runs it again. You can compare the new output with the original error.</p>
-          </article>
-        </div>
       </div>
     </section>
     <section class="wrap split" id="sketch">
@@ -120,18 +95,30 @@
     </section>
     <section id="controls" class="wrap split">
       <div><small data-zh="键盘快捷键">Keyboard controls</small><h2 data-zh="随时打断，随时接管">Interrupt at any time.</h2><p data-zh="直接开口调整任务，或通过快捷键接管。">Speak again to change direction, or take over with a shortcut.</p></div>
-      <div class="keys">
-        <div data-zh="停止当前任务 &lt;kbd&gt;Esc&lt;/kbd&gt;">Stop the current task <kbd>Esc</kbd></div>
-        <div data-zh="暂停语音和屏幕监控 &lt;kbd&gt;Esc × 2&lt;/kbd&gt;">Pause voice and screen monitoring <kbd>Esc × 2</kbd></div>
-        <div data-zh="麦克风静音或取消静音 &lt;kbd&gt;⌃ Space&lt;/kbd&gt;">Mute or unmute the microphone <kbd>⌃ Space</kbd></div>
-      </div>
+      <table class="keys">
+        <thead><tr><th scope="col" data-zh="快捷键">Shortcut</th><th scope="col" data-zh="操作">Action</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><kbd>Esc</kbd></th><td data-zh="清除屏幕笔迹并退出绘图模式，或停止当前任务">Clear screen ink and exit Draw mode, or stop the current task</td></tr>
+          <tr><th scope="row"><kbd>Esc × 2</kbd></th><td data-zh="暂停全天候语音监听和屏幕监控">Pause 24/7 listening and screen monitoring</td></tr>
+          <tr><th scope="row"><kbd>⌃Space</kbd></th><td data-zh="麦克风静音或取消静音">Mute or unmute the microphone</td></tr>
+          <tr><th scope="row"><kbd>⌥Space</kbd></th><td data-zh="显示或隐藏控制面板">Toggle the control panel</td></tr>
+          <tr><th scope="row"><kbd>⌥D</kbd></th><td data-zh="开启或关闭屏幕绘图模式">Toggle on-screen drawing</td></tr>
+        </tbody>
+      </table>
     </section>
     <section id="setup"><div class="wrap split">
-      <div><small data-zh="快速开始 · macOS 14+">Quick start · macOS 14+</small><h2 data-zh="在 Mac 上开始使用">Get started on Mac.</h2><p data-zh="需要项目访问权限、Xcode 命令行工具，以及 Python 3.11+ 或 uv。">Requires project access, Xcode Command Line Tools and Python 3.11+ or uv.</p><a href="https://github.com/Clare-Nie/SkyDive-Memory" data-zh="私有仓库 ↗">Private repository ↗</a></div>
-      <div><pre><code>git clone https://github.com/Clare-Nie/SkyDive-Memory.git
-cd SkyDive-Memory
+      <div><small data-zh="快速开始 · macOS 14+">Quick start · macOS 14+</small><h2 data-zh="在 Mac 上开始使用">Get started on Mac.</h2><p data-zh="需要 Xcode 命令行工具，以及 Python 3.11+ 或 uv。">Requires Xcode Command Line Tools and Python 3.11+ or uv.</p><a href="https://github.com/MiG-NJU/MiniSkydive" data-zh="项目源码 ↗">Source code ↗</a></div>
+      <div><pre><code>git clone https://github.com/MiG-NJU/MiniSkydive.git
+cd MiniSkydive
+
+<span data-zh="# 1. 安装依赖并构建原生 macOS 应用"># 1. Install dependencies &amp; build the native macOS app</span>
 ./install.sh
-./start_app.sh</code></pre><p data-zh="在“设置 → 模型”中配置语音识别和语言模型服务。使用前请检查麦克风、屏幕录制和辅助功能权限。">Configure speech and language endpoints in Settings → Models. Review microphone, screen recording and accessibility permissions before use.</p></div>
+
+<span data-zh="# 2. 配置 API 基础地址、模型和令牌（也可直接在应用界面填写）"># 2. Configure your API Base URL, Model &amp; Token (or enter them directly in the App UI)</span>
+cp .env.example .env.local
+
+<span data-zh="# 3. 启动 Mini-Skydive"># 3. Launch Mini-Skydive</span>
+./start_app.sh</code></pre><p data-zh="在 .env.local 或应用界面中填写配置。使用前请检查麦克风、屏幕录制和辅助功能权限。">Enter your settings in .env.local or in the app. Review microphone, screen recording and accessibility permissions before use.</p></div>
     </div></section>
   </main>
   <footer class="wrap"><a href="#top">MiniSkydive ↑</a></footer>
