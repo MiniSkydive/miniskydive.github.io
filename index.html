@@ -29,14 +29,14 @@
           <a class="pill" href="#demo" data-zh="体验演示 &lt;span&gt;↓&lt;/span&gt;">Explore the demo <span>↓</span></a>
           <a class="resource" href="https://github.com/MiG-NJU/MiniSkydive">
             <span class="fab fa-github" aria-hidden="true"></span>
-            <span>GitHub<small data-zh="项目源码">Source code</small></span>
+            <span>GitHub</span>
           </a>
           <a class="resource" href="https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-macOS-arm64.dmg">
             <span class="fab fa-apple" aria-hidden="true"></span>
-            <span data-zh="下载 macOS 版&lt;small&gt;Apple 芯片 · DMG&lt;/small&gt;">Download for macOS<small>Apple Silicon · DMG</small></span>
+            <span data-zh="下载 macOS 版">Download for macOS</span>
           </a>
           <span class="resource report">
-            <b>arXiv</b><span data-zh="技术报告&lt;small&gt;即将发布&lt;/small&gt;">Technical report<small>Coming soon</small></span>
+            <b>arXiv</b><span data-zh="技术报告">Technical report</span>
           </span>
         </div>
       </div>
@@ -97,6 +97,20 @@
         </tbody>
       </table>
     </section>
+    <section id="setup"><div class="wrap split">
+      <div><small data-zh="快速开始 · macOS 14+">Quick start · macOS 14+</small><h2 data-zh="在 Mac 上开始使用">Get started on Mac.</h2><p data-zh="需要 Xcode 命令行工具，以及 Python 3.11+ 或 uv。">Requires Xcode Command Line Tools and Python 3.11+ or uv.</p><a href="https://github.com/MiG-NJU/MiniSkydive" data-zh="项目源码 ↗">Source code ↗</a></div>
+      <div><pre><code>git clone https://github.com/MiG-NJU/MiniSkydive.git
+cd MiniSkydive
+
+<span data-zh="# 1. 安装依赖并构建原生 macOS 应用"># 1. Install dependencies &amp; build the native macOS app</span>
+./install.sh
+
+<span data-zh="# 2. 配置 API 基础地址、模型和令牌（也可直接在应用界面填写）"># 2. Configure your API Base URL, Model &amp; Token (or enter them directly in the App UI)</span>
+cp .env.example .env.local
+
+<span data-zh="# 3. 启动 MiniSkydive"># 3. Launch MiniSkydive</span>
+./start_app.sh</code></pre><p data-zh="在 .env.local 或应用界面中填写配置。使用前请检查麦克风、屏幕录制和辅助功能权限。">Enter your settings in .env.local or in the app. Review microphone, screen recording and accessibility permissions before use.</p></div>
+    </div></section>
   </main>
   <footer class="wrap"><a href="#top">MiniSkydive ↑</a></footer>
 </body>
