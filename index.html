@@ -48,9 +48,9 @@
     </section>
     <section class="wrap" id="demo">
       <div class="options" aria-label="Choose a demo" data-label-zh="选择演示" role="group">
-        <button aria-pressed="true" data-video=""><svg viewBox="0 0 24 24"><path d="M4 3l16 9-7 1-3 7zM13 13l7 8"/></svg><span data-zh="智能体交互">Agent Interaction</span></button>
-        <button aria-pressed="false" data-video=""><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></svg><span data-zh="语音响应与打断">Voice &amp; Interruption</span></button>
-        <button aria-pressed="false" data-video=""><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-5v6l4 2"/></svg><span data-zh="长时记忆">Long-Term Memory</span></button>
+        <button aria-pressed="true" data-video="static/videos/action-table-2.mp4"><svg viewBox="0 0 24 24"><path d="M4 3l16 9-7 1-3 7zM13 13l7 8"/></svg><span data-zh="智能体交互">Agent Interaction</span></button>
+        <button aria-pressed="false" data-video="static/videos/keyboard-shortcut-2.mp4"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></svg><span data-zh="语音响应与打断">Voice &amp; Interruption</span></button>
+        <button aria-pressed="false" data-video="static/videos/lookup.mp4"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-5v6l4 2"/></svg><span data-zh="长时记忆">Long-Term Memory</span></button>
       </div>
       <div class="feature">
         <article aria-live="polite">
@@ -59,6 +59,7 @@
         </article>
         <div class="stage">
           <video id="demo-video" controls playsinline preload="metadata" aria-labelledby="headline" hidden></video>
+          <div class="preview-credit"><span data-zh="排版预览 · 非 MiniSkydive 实录 · 来源：">Layout preview only · Footage from </span><a href="https://github.com/noah-nuebling/mac-mouse-fix-website/tree/main/assets/video/demos">Mac Mouse Fix ↗</a></div>
           <div class="window">
             <div class="bar"><b></b>MiniSkydive <span data-zh="模拟演示">Simulation</span></div>
             <div class="chat"><div id="audio"></div><strong id="prompt"></strong></div>
